@@ -1,0 +1,285 @@
+/* Gaya Dasar */
+:root {
+    --primary-color: #d1121d; /* Merah */
+    --secondary-color: #ffffff; /* Putih */
+    --text-color-dark: #2c3e50;
+    --text-color-light: #ecf0f1;
+    --background-light: #f4f4f9;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-light);
+    color: var(--text-color-dark);
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Mencegah overflow horizontal */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header (Hero Section) */
+.hero-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('assets/images/foto_dokumentasi_perayaan_17_agustus_tahun_lalu.png') no-repeat center center/cover;
+    color: var(--secondary-color);
+    text-align: center;
+    padding: 100px 20px;
+    position: relative;
+    overflow: hidden; /* Penting untuk animasi */
+}
+
+.header-content {
+    position: relative;
+    z-index: 2; /* Agar konten di atas overlay */
+    animation: fadeIn 2s ease-in-out;
+}
+
+.logo {
+    width: 120px;
+    animation: rotateIn 1s ease-out;
+}
+
+h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    margin: 10px 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.btn-music {
+    background-color: rgba(255, 255, 255, 0.2);
+    border: 2px solid var(--secondary-color);
+    color: var(--secondary-color);
+    padding: 10px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+}
+
+.btn-music:hover {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+/* Bagian Daftar Lomba */
+.section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin: 40px 0 20px;
+    border-bottom: 3px solid var(--primary-color);
+    display: inline-block;
+    padding-bottom: 5px;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.lomba-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.lomba-card {
+    background-color: var(--secondary-color);
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.lomba-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    cursor: pointer; /* Tambahan agar pengguna tahu ini bisa diklik */
+}
+
+.lomba-icon {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 15px;
+}
+
+h3 {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    margin-top: 0;
+}
+
+.lomba-detail {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.detail-item i {
+    color: var(--primary-color);
+    margin-right: 5px;
+}
+
+/* Galeri Foto */
+.gallery {
+    margin-top: 50px;
+}
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.gallery-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.gallery-img:hover {
+    transform: scale(1.05);
+}
+
+/* Footer */
+.footer-cta {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    text-align: center;
+    padding: 40px;
+    margin-top: 50px;
+    font-size: 1.5rem;
+    font-family: 'Bebas Neue', sans-serif;
+    animation: slideInUp 1s ease-out;
+}
+
+/* Animasi */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes rotateIn {
+    from { transform: rotate(-90deg); opacity: 0; }
+    to { transform: rotate(0deg); opacity: 1; }
+}
+
+@keyframes fadeUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Animasi saat elemen muncul di viewport */
+.lomba-card[data-animation="fade-up"],
+.gallery-img[data-animation="zoom-in"] {
+    opacity: 0;
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.lomba-card.is-visible,
+.gallery-img.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* --- GAYA MODAL (BARU) --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.7);
+    animation: fadeIn 0.5s;
+}
+
+.modal-content {
+    background-color: var(--background-light);
+    margin: 15% auto;
+    padding: 30px;
+    border-radius: 15px;
+    width: 80%;
+    max-width: 600px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    position: relative;
+    text-align: left;
+    animation: zoomIn 0.5s;
+}
+
+.close-btn {
+    color: var(--text-color-dark);
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: var(--primary-color);
+}
+
+#modal-title {
+    color: var(--primary-color);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    margin-top: 0;
+}
+
+#modal-details {
+    margin-top: 20px;
+}
+
+#modal-details p {
+    margin: 5px 0;
+    color: #555;
+}
+
+#modal-details i {
+    color: var(--primary-color);
+    margin-right: 8px;
+}
+/* Gaya untuk Tombol WhatsApp */
+.btn-whatsapp {
+    display: inline-block;
+    background-color: #25d366; /* Warna hijau WhatsApp */
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 50px;
+    margin-top: 20px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn-whatsapp:hover {
+    background-color: #128c7e;
+    transform: translateY(-2px);
+}
+
+.btn-whatsapp i {
+    margin-right: 8px;
+}
